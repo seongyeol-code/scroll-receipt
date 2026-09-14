@@ -1,0 +1,86 @@
+import Link from 'next/link';
+import { ReceiptCard } from '@/components/receipt-card';
+import { sampleReceipt } from '@/lib/receipt';
+
+export default function Home() {
+  return (
+    <main className="site-shell">
+      <a className="skip-link" href="#intro">
+        본문으로 건너뛰기
+      </a>
+      <header className="site-header">
+        <Link className="brand" href="/">
+          SCROLL RECEIPT ↗
+        </Link>
+        <span className="muted small">미리보기 · 샘플 데이터</span>
+      </header>
+      <section className="hero" id="intro" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow accent">YOUR DAILY ATTENTION RECEIPT</p>
+          <h1 id="hero-title">
+            스크롤은 끝났고,
+            <br />
+            취향은 남았어요.
+          </h1>
+          <p className="description">
+            오늘 본 영상들에 담긴 나의 관심사.
+            <br />
+            유튜브 시청 기록을 한 장의 영수증으로 만나보세요.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-7">
+            <a className="button primary" href="#sample-receipt">
+              샘플 영수증 보기 ↗
+            </a>
+            <a className="button" href="#how-it-works">
+              이용 방법 보기
+            </a>
+          </div>
+          <p className="muted small mt-4">
+            시청 기록에서 관심사의 방향을 발견해요.
+            <br />
+            실제 시청 시간은 측정하지 않아요.
+          </p>
+        </div>
+        <ReceiptCard stats={sampleReceipt} dateLabel="2026.09.10" />
+      </section>
+      <section
+        id="how-it-works"
+        className="how-it-works"
+        aria-label="서비스 이용 방법"
+      >
+        <div>
+          <p className="eyebrow accent">01 / BRING</p>
+          <h2>본 영상을 가져오세요</h2>
+          <p>
+            URL 몇 개로 가볍게 시작하거나
+            <br />
+            Takeout 시청 기록을 올려요.
+          </p>
+        </div>
+        <div>
+          <p className="eyebrow accent">02 / DISCOVER</p>
+          <h2>관심사의 흐름을 읽어요</h2>
+          <p>
+            AI가 영상 정보를 분석해
+            <br />
+            어떤 주제에 눈길이 갔는지 정리해요.
+          </p>
+        </div>
+        <div>
+          <p className="eyebrow accent">03 / KEEP</p>
+          <h2>한 장으로 남겨두세요</h2>
+          <p>
+            나의 하루를 영수증으로 확인하고
+            <br />
+            이미지로 저장해 공유해요.
+          </p>
+        </div>
+      </section>
+      <footer className="site-footer">
+        SCROLL RECEIPT · 주의력의 방향을 기록합니다.
+        <br />
+        샘플 화면입니다. 로그인·업로드·분석·PNG 저장 기능은 연결 준비 중입니다.
+      </footer>
+    </main>
+  );
+}
