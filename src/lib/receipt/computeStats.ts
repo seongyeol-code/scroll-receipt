@@ -83,6 +83,22 @@ export function receiptDateFor(iso: string): string {
   return `${shifted.getUTCFullYear()}-${p(shifted.getUTCMonth() + 1)}-${p(shifted.getUTCDate())}`;
 }
 
+/**
+ * 영수증 날짜에 해당하는 시각 구간을 UTC ISO 로 돌려준다.
+ * receiptDateFor 의 역함수 — DB 쿼리의 watched_at 범위 조건에 쓴다.
+ *
+ *   receiptWindow('2026-09-13')
+ *     → 2026-09-13 04:00 KST 이상 ~ 2026-09-14 04:00 KST 미만
+ */
+export function receiptWindow(receiptDate: string): { startIso: string; endIso: string } {
+  const start = new Date(`${receiptDate}T${String(DAY_START_HOUR).padStart(2, '0')}:00:00+09:00`);
+  if (Number.isNaN(start.getTime())) {
+    throw new Error(`잘못된 날짜 형식입니다: ${receiptDate} (YYYY-MM-DD 이어야 함)`);
+  }
+  const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+  return { startIso: start.toISOString(), endIso: end.toISOString() };
+}
+
 function buildSessions(sorted: ViewEventRow[]): SessionStat[] {
   if (sorted.length === 0) return [];
 
@@ -249,7 +265,12 @@ export function computeReceiptStats(input: ComputeStatsInput): ReceiptStats {
 
     sessions: (() => {
       const list = buildSessions(sorted);
-      return { count: list.length, peak_hour: buildPeakHour(sorted), list };
+      // 동점이면 이른 세션. list 가 시간순이므로 > 비교로 자연히 유지된다.
+      let longest: SessionStat | null = null;
+      for (const session of list) {
+        if (!longest || session.count > longest.count) longest = session;
+      }
+      return { count: list.length, peak_hour: buildPeakHour(sorted), longest, list };
     })(),
 
     interest_match: {

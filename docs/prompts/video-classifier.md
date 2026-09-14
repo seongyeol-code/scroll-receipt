@@ -1,6 +1,6 @@
 # 영상 분류 프롬프트 — video-classifier
 
-> 담당: A (김성열) · 작성일 2026-09-14 · 상태: **초안 v0.1 (미검증)**
+> 담당: A (김성열) · 2026-09-14 · 상태: **v0.2 — 실데이터 20편 1차 검증 완료**
 > 소비처: `POST /api/analyze-batch` → `videos.category_id`, `videos.emotion_tone`, `videos.llm_summary`, `videos.llm_analysis`
 
 ---
@@ -49,9 +49,9 @@ YouTube 영상의 **메타데이터만** 보고 (실제 영상 시청 X) 다음 
 | slug | 판정 기준 | 대표 예시 |
 |---|---|---|
 | `dev` | 프로그래밍, 개발, IT 기술, AI/데이터 | 코딩 튜토리얼, 개발자 브이로그, 신기술 리뷰 |
-| `fitness` | 운동, 헬스, 신체 훈련, 스포츠 수행 | 3분할 루틴, 데드리프트 자세, 홈트 |
+| `fitness` | **직접 하는** 운동, 헬스, 신체 훈련 | 3분할 루틴, 데드리프트 자세, 홈트 |
 | `cooking` | 요리, 레시피, 먹방, 음식 리뷰 | 자취 요리, 맛집 탐방, 먹방 |
-| `politics` | 정치인, 정당, 정책, 선거, 이념 논쟁 | 국회 발언, 정치 시사 토론 |
+| `sports` | 스포츠 관람, 경기 하이라이트, 선수 소식 | 축구 하이라이트, 야구 결승 장면, 선수 인터뷰 |
 | `humor` | **웃기는 것 자체가 목적인 콘텐츠** | 밈, 예능 하이라이트, 개그 스케치 |
 | `gaming` | 게임 플레이, 공략, 게임 뉴스 | 롤 하이라이트, 신작 리뷰 |
 | `music` | 음악 감상·공연·커버·뮤비 | MV, 라이브, 커버, 플레이리스트 |
@@ -87,8 +87,11 @@ YouTube 영상의 **메타데이터만** 보고 (실제 영상 시청 X) 다음 
    → 카테고리 `humor`는 **소재가 개그·예능**일 때. 감정 `humor`는 **어떤 소재든 웃기려는 톤**일 때.
    → 개그 영상이면 둘 다 `humor`가 정상. 반대로 코딩 강의를 웃기게 만든 영상은 `category=dev`, `emotion=humor`.
 
-2. **`news` vs `politics`**
-   → 정치인·정책·선거가 **주된 소재**면 `politics`. 사건사고·재난·일반 보도면 `news`.
+2. **`sports` vs `fitness`**
+   → 경기·선수·팀을 **보는** 콘텐츠는 `sports`. 시청자가 **직접 하는** 운동은 `fitness`.
+
+2-1. **`sports` vs `news`**
+   → 스포츠 경기·선수 소식은 보도 형식이어도 `sports`. `news` 는 사회·사건사고·시사 보도.
 
 3. **`news` vs `informational`**
    → `news`는 카테고리, `informational`은 톤. 뉴스 클립은 대개 `category=news`, `emotion=informational` 또는 `stimulating`.
@@ -96,7 +99,7 @@ YouTube 영상의 **메타데이터만** 보고 (실제 영상 시청 X) 다음 
 4. **Shorts 보정 금지.**
    → 입력에 길이 정보가 없다. 영상이 Shorts인지 추측하지 말고, 그걸 근거로 `stimulating`을 주지 마라. `is_short`는 DB에서 `duration_seconds`로 자동 계산된다.
 
-5. **확신이 없으면 낮은 confidence + `other`/`null`.**
+6. **확신이 없으면 낮은 confidence + `other`/`null`.**
    → 억지로 12개 카테고리에 끼워맞추면 Receipt 통계가 오염된다. `confidence < 0.5`면 파이프라인에서 `other`로 강제 폴백.
 
 ---
@@ -125,7 +128,7 @@ YouTube 영상의 **메타데이터만** 보고 (실제 영상 시청 X) 다음 
 dev        — 프로그래밍·개발·IT 기술·AI/데이터
 fitness    — 운동·헬스·신체 훈련·스포츠 수행
 cooking    — 요리·레시피·먹방·음식 리뷰
-politics   — 정치인·정당·정책·선거·이념 논쟁
+sports     — 스포츠 관람·경기 하이라이트·선수 소식 (직접 운동하는 콘텐츠는 fitness)
 humor      — 웃기는 것 자체가 목적인 콘텐츠(밈·예능·개그)
 gaming     — 게임 플레이·공략·게임 뉴스
 music      — 음악 감상·공연·커버·뮤직비디오
@@ -149,7 +152,8 @@ null          — 어느 것도 우세하지 않거나 판단 근거 부족
 ## 판정 규칙
 1. category는 "무엇에 관한 영상인가", emotion_tone은 "어떤 기분을 노리는가"입니다. 둘을 섞지 마십시오.
 2. humor는 양쪽에 있습니다. 소재가 개그·예능이면 category=humor. 소재와 무관하게 웃기려는 톤이면 emotion_tone=humor.
-3. 정치인·정책·선거가 주된 소재면 politics, 일반 사건사고 보도면 news입니다.
+3. sports 와 fitness 를 구분하십시오. 경기·선수·팀을 보는 콘텐츠는 sports, 시청자가 직접 하는 운동·훈련·헬스는 fitness입니다.
+4. 스포츠 경기·선수 소식은 보도 형식이어도 news 가 아니라 sports입니다. news 는 사회·사건사고·시사 보도입니다.
 4. 영상 길이나 Shorts 여부를 추측하지 마십시오. 입력에 없는 정보입니다.
 5. 확신이 없으면 category_slug는 other, emotion_tone은 null로 두고 confidence를 낮게 주십시오. 억지로 맞추지 마십시오.
 6. summary는 영상 내용의 요약이며, 평가나 감상이 아닙니다. 제목을 그대로 베끼지 마십시오.
@@ -208,7 +212,7 @@ null          — 어느 것도 우세하지 않거나 판단 근거 부족
 LLM 출력을 DB에 넣기 전 **반드시** 통과시킬 검증:
 
 ```ts
-const CATEGORY_SLUGS = ['dev','fitness','cooking','politics','humor','gaming',
+const CATEGORY_SLUGS = ['dev','fitness','cooking','sports','humor','gaming',
   'music','study','beauty','economy','travel','news','other'] as const;
 const EMOTION_TONES = ['informational','stimulating','humor','healing',
   'anger','sad','inspiring'] as const;
@@ -241,6 +245,41 @@ const EMOTION_TONES = ['informational','stimulating','humor','healing',
 5. 미달 시 오분류 케이스를 few-shot에 추가 → 재측정
 
 **검증 스크립트는 Next.js 스캐폴딩과 무관하게 단독 `tsx` 스크립트로 먼저 작성 가능.**
+
+---
+
+## 7-1. 1차 실검증 결과 (2026-09-14)
+
+**대상**: A 의 Takeout 실데이터 2026-09-13 분 94편 중 첫 20편
+**모델**: `claude-haiku-4-5-20251001` · **비용**: $0.00983 / 20편
+
+| 항목 | 결과 |
+|---|---|
+| `fallbacks` (방어 코드 개입) | **0건** — 출력 형식을 완벽히 준수 |
+| 평균 confidence | 0.81 |
+| 카테고리 분포 | gaming 6, news 3, music 3, other 3, humor 2, cooking 1, fitness 1, economy 1 |
+| 감정 분포 | informational 10, humor 6, stimulating 2, healing 1, inspiring 1 |
+| `politics` | **0건** |
+
+### 발견된 오분류
+
+| 영상 | v0.1 결과 | 문제 |
+|---|---|---|
+| 모드리치가 메시를 막은 장면 | `news` | 축구 하이라이트인데 스포츠 카테고리가 없었음 |
+| 쇼트트랙 선수 팬 응대 | `other` | 위와 동일 |
+| 인종차별 관중 처벌 뉴스 | `inspiring` | 부당함을 다루는 소재인데 감정이 어긋남 |
+
+### v0.2 변경
+
+- `politics` → `sports` 교체 (마이그레이션 `docs/migrations/0003-politics-to-sports.sql`)
+- 판정 규칙 3·4 추가 (sports vs fitness, sports vs news)
+- 판정 규칙 9 추가 (부당함·차별·범죄 소재는 결말이 처벌이어도 `inspiring` 아님)
+- few-shot 에 축구 하이라이트 예시 추가
+
+### 비용 실측에 따른 스코프 결정
+
+전체 고유 영상 10,713개를 분석하면 약 **$5.27** — 크레딧 $5 를 초과한다.
+**MVP 는 하루 단위 분석만 지원한다. 전체 기록 일괄 분석은 만들지 않는다.**
 
 ---
 

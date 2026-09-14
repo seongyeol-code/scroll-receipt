@@ -1,5 +1,5 @@
 import { distributePercent, ratioPercent } from './percent';
-import { computeReceiptStats, receiptDateFor, type ViewEventRow } from './computeStats';
+import { computeReceiptStats, receiptDateFor, receiptWindow, type ViewEventRow } from './computeStats';
 
 let failed = 0;
 function check(label: string, actual: unknown, expected: unknown) {
@@ -59,6 +59,18 @@ const base = {
   generatedAt: new Date('2026-09-11T03:00:00+09:00'),
 };
 
+console.log('\n── receiptWindow (receiptDateFor 의 역함수) ──');
+const w = receiptWindow('2026-09-13');
+check('시작 = 09-13 04:00 KST', w.startIso, '2026-09-12T19:00:00.000Z');
+check('끝 = 09-14 04:00 KST', w.endIso, '2026-09-13T19:00:00.000Z');
+// 구간 경계가 receiptDateFor 와 정확히 맞물리는지 왕복 검증
+check('시작 시각은 그 날짜에 속함', receiptDateFor(w.startIso), '2026-09-13');
+check('끝 1ms 전도 그 날짜', receiptDateFor(new Date(Date.parse(w.endIso) - 1).toISOString()), '2026-09-13');
+check('끝 시각은 다음 날짜', receiptDateFor(w.endIso), '2026-09-14');
+let threw = false;
+try { receiptWindow('아무거나'); } catch { threw = true; }
+check('잘못된 날짜는 예외', threw, true);
+
 console.log('\n── 세션 분할 (간격 30분 초과) ──');
 const s1 = computeReceiptStats({ ...base, events: [ev('10:00'), ev('10:29'), ev('10:58')] });
 check('29분 간격은 한 세션', s1.sessions.count, 1);
@@ -75,6 +87,18 @@ const s4 = computeReceiptStats({
 });
 check('입력 순서 무관하게 정렬', s4.sessions.count, 2);
 check('세션 시각은 KST 표기', s4.sessions.list[0].start_ts, '2026-09-10T10:00:00+09:00');
+
+console.log('\n── 최장 세션 ──');
+const L = computeReceiptStats({
+  ...base,
+  events: [ev('10:00'), ev('11:00'), ev('11:05'), ev('11:10'), ev('20:00')],
+});
+check('세션 3개', L.sessions.count, 3);
+check('최장 세션 편수', L.sessions.longest?.count, 3);
+check('최장 세션 시작', L.sessions.longest?.start_ts, '2026-09-10T11:00:00+09:00');
+const tie = computeReceiptStats({ ...base, events: [ev('10:00'), ev('20:00')] });
+check('동점이면 이른 세션', tie.sessions.longest?.start_ts, '2026-09-10T10:00:00+09:00');
+check('빈 영수증은 null', computeReceiptStats({ ...base, events: [] }).sessions.longest, null);
 
 console.log('\n── peak_hour ──');
 const p1 = computeReceiptStats({

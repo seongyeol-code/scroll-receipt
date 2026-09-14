@@ -25,6 +25,7 @@ export { distributePercent, ratioPercent } from './percent';
 export {
   computeReceiptStats,
   receiptDateFor,
+  receiptWindow,
   toKstIso,
   DAY_START_HOUR,
   type ViewEventRow,

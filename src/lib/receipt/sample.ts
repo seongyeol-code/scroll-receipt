@@ -25,6 +25,11 @@ export const sampleReceipt: ReceiptStats = {
   sessions: {
     count: 4,
     peak_hour: 22,
+    longest: {
+      start_ts: '2026-09-10T22:10:00+09:00',
+      end_ts: '2026-09-10T23:05:00+09:00',
+      count: 12,
+    },
     list: [
       { start_ts: '2026-09-10T08:12:00+09:00', end_ts: '2026-09-10T08:20:00+09:00', count: 3 },
       { start_ts: '2026-09-10T12:40:00+09:00', end_ts: '2026-09-10T12:58:00+09:00', count: 5 },
@@ -70,7 +75,7 @@ export const emptyReceipt: ReceiptStats = {
     longform_count: 0,
     unknown_length_count: 0,
   },
-  sessions: { count: 0, peak_hour: null, list: [] },
+  sessions: { count: 0, peak_hour: null, longest: null, list: [] },
   interest_match: { matched: 0, total: 0, pct: 0 },
   categories: [],
   emotions: [

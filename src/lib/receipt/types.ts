@@ -97,6 +97,14 @@ export interface ReceiptStats {
     count: number;
     /** 0–23 (KST). 영상이 없으면 null. 동점이면 이른 시각. */
     peak_hour: number | null;
+    /**
+     * 가장 많은 영상을 본 세션. 영상이 없으면 null. 동점이면 이른 세션.
+     *
+     * 실데이터에서 이 값이 영수증의 핵심 숫자로 드러났다:
+     * 어떤 하루는 94편 중 77편이 한 세션(110분)에 몰려 있었다.
+     * "세션 4회" 만 보여주면 그 사실이 사라진다.
+     */
+    longest: SessionStat | null;
     list: SessionStat[];
   };
 
