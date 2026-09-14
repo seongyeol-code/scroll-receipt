@@ -9,7 +9,8 @@
   --accent: #2f4bd0;
   --accent-dark: #2439a6;
   --line: #e2e6ee;
-  --shadow: 0 1px 2px rgba(27, 34, 51, 0.04), 0 12px 32px rgba(27, 34, 51, 0.06);
+  --shadow:
+    0 1px 2px rgba(27, 34, 51, 0.04), 0 12px 32px rgba(27, 34, 51, 0.06);
   color-scheme: light;
 }
 * {
@@ -24,11 +25,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family:
-    ui-sans-serif,
-    system-ui,
-    'Malgun Gothic',
-    'Apple SD Gothic Neo',
-    Arial,
+    ui-sans-serif, system-ui, 'Malgun Gothic', 'Apple SD Gothic Neo', Arial,
     sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -128,7 +125,9 @@ summary:focus-visible {
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 .button:hover {
   border-color: #cfd6e4;
@@ -306,4 +305,100 @@ summary:focus-visible {
   .button {
     transition: none;
   }
+}
+
+.receipt-wrap {
+  width: 100%;
+  max-width: 420px;
+}
+.receipt {
+  text-align: left;
+}
+.receipt-rows dt {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.receipt-download {
+  margin-top: 20px;
+  text-align: center;
+}
+.receipt-download .button {
+  width: 100%;
+  cursor: pointer;
+}
+.receipt-download .button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.receipt-download p {
+  margin-top: 10px;
+}
+.empty-preview-link {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+  padding: 8px;
+}
+.empty-preview {
+  max-width: 420px;
+  margin: 44px auto;
+}
+.receipt-empty {
+  text-align: center;
+  padding: 12px 0;
+}
+.receipt-empty h3 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  line-height: 1.45;
+  margin: 14px 0;
+}
+.receipt-empty > .muted {
+  font-size: 13px;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.receipt-empty .button {
+  margin: 24px 0 14px;
+}
+.empty-mark {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: #2f4bd00d;
+  color: var(--accent);
+  border-radius: 18px;
+  margin: 0 auto 20px;
+  font-size: 26px;
+}
+.session-highlight {
+  background: #2f4bd009;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 22px 0;
+  text-align: left;
+}
+.session-highlight strong {
+  display: block;
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin: 4px 0;
+}
+.session-highlight > p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.75;
+}
+.hero-copy > .small {
+  margin-top: 16px;
+}
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+.receipt-heading > p:not(.eyebrow) {
+  overflow-wrap: anywhere;
 }
