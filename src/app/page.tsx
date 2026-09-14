@@ -12,7 +12,7 @@ export default function Home() {
         <Link className="brand" href="/">
           SCROLL RECEIPT ↗
         </Link>
-        <span className="muted small">미리보기 · 샘플 데이터</span>
+        <span className="muted small">실제 시청 기록 · 2026.09.13</span>
       </header>
       <section className="hero" id="intro" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -29,19 +29,19 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-3 mt-7">
             <a className="button primary" href="#sample-receipt">
-              샘플 영수증 보기 ↗
+              영수증 보기 ↗
             </a>
             <a className="button" href="#how-it-works">
               이용 방법 보기
             </a>
           </div>
           <p className="muted small mt-4">
-            시청 기록에서 관심사의 방향을 발견해요.
+            이 영수증은 팀원의 실제 시청 기록 94편을 AI가 분석한 결과예요.
             <br />
-            실제 시청 시간은 측정하지 않아요.
+            시청 시간의 양이 아니라 주의력이 향한 방향을 보여줘요.
           </p>
         </div>
-        <ReceiptCard stats={sampleReceipt} dateLabel="2026.09.10" />
+        <ReceiptCard stats={sampleReceipt} dateLabel="2026.09.13" />
       </section>
       <section
         id="how-it-works"
@@ -52,18 +52,18 @@ export default function Home() {
           <p className="eyebrow accent">01 / BRING</p>
           <h2>본 영상을 가져오세요</h2>
           <p>
-            URL 몇 개로 가볍게 시작하거나
+            구글 Takeout 으로 받은
             <br />
-            Takeout 시청 기록을 올려요.
+            유튜브 시청 기록을 올려요.
           </p>
         </div>
         <div>
           <p className="eyebrow accent">02 / DISCOVER</p>
           <h2>관심사의 흐름을 읽어요</h2>
           <p>
-            AI가 영상 정보를 분석해
+            AI가 제목·설명·채널을 분석해
             <br />
-            어떤 주제에 눈길이 갔는지 정리해요.
+            13개 관심사와 감정 톤으로 정리해요.
           </p>
         </div>
         <div>
@@ -79,7 +79,8 @@ export default function Home() {
       <footer className="site-footer">
         SCROLL RECEIPT · 주의력의 방향을 기록합니다.
         <br />
-        샘플 화면입니다. 로그인·업로드·분석·PNG 저장 기능은 연결 준비 중입니다.
+        위 영수증은 2026년 9월 13일 하루치 실제 시청 기록 94편을 분석한
+        결과입니다. 로그인·업로드 기능은 연결 준비 중입니다.
       </footer>
     </main>
   );
