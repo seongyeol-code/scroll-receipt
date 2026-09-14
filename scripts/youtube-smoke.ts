@@ -9,8 +9,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fetchVideoMetadata } from '../lib/youtube/fetchVideos';
-import { YouTubeApiError, YouTubeQuotaExceededError } from '../lib/youtube/types';
+import { fetchVideoMetadata } from '../src/lib/youtube/fetchVideos';
+import { YouTubeApiError, YouTubeQuotaExceededError } from '../src/lib/youtube/types';
 
 function loadEnvLocal(): Record<string, string> {
   const env: Record<string, string> = {};

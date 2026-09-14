@@ -9,8 +9,8 @@
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-import { computeReceiptStats, type ViewEventRow } from '../lib/receipt/computeStats';
-import type { EmotionTone } from '../lib/receipt/types';
+import { computeReceiptStats, type ViewEventRow } from '../src/lib/receipt/computeStats';
+import type { EmotionTone } from '../src/lib/receipt/types';
 
 /** KST 벽시계 → ISO(UTC) */
 function kst(date: string, hhmm: string): string {
