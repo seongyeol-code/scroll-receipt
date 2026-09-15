@@ -1,8 +1,19 @@
 import Link from 'next/link';
 import { ReceiptCard } from '@/components/receipt-card';
 import { sampleReceipt } from '@/lib/receipt';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/env';
+import type { User } from '@supabase/supabase-js';
 
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  let user: User | null = null;
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    const supabase = await createSupabaseServerClient();
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  }
   return (
     <main className="site-shell">
       <a className="skip-link" href="#intro">
@@ -12,7 +23,22 @@ export default function Home() {
         <Link className="brand" href="/">
           SCROLL RECEIPT ↗
         </Link>
-        <span className="muted small">미리보기 · 샘플 데이터</span>
+        {user ? (
+          <form action="/auth/signout" method="post">
+            <span>
+              {typeof user.user_metadata.full_name === 'string'
+                ? user.user_metadata.full_name
+                : (user.email ?? '사용자')}{' '}
+            </span>
+            <button className="button" type="submit">
+              로그아웃
+            </button>
+          </form>
+        ) : (
+          <Link className="button" href="/login">
+            로그인
+          </Link>
+        )}
       </header>
       <section className="hero" id="intro" aria-labelledby="hero-title">
         <div className="hero-copy">
