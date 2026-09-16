@@ -1,7 +1,11 @@
 import type { ReceiptStats } from '@/lib/receipt';
 import Link from 'next/link';
 import { STATS_VERSION } from '@/lib/receipt/types';
-import { displayCategories, sessionMinutes } from '@/lib/receipt/presentation';
+import {
+  displayCategories,
+  formatReceiptDate,
+  sessionMinutes,
+} from '@/lib/receipt/presentation';
 
 /** 0 시작 시각 → "22–23시". 23시는 "23–24시". */
 function hourRange(hour: number): string {
@@ -70,7 +74,7 @@ export function ReceiptCard({
         <p className="eyebrow">ATTENTION STORE</p>
         <h2>오늘의 스크롤 영수증</h2>
         <p className="muted small">
-          {dateLabel} · {receiptNo(stats.receipt_no)}
+          {formatReceiptDate(dateLabel)} · {receiptNo(stats.receipt_no)}
         </p>
       </header>
 
@@ -173,9 +177,10 @@ export function ReceiptCard({
               </div>
             ))}
           </dl>
-          {stats.categories.length > 5 && (
+          {categories.some((category) => category.slug === '__remainder__') && (
             <p className="muted small">
-              상위 4개 + 그 외 {stats.categories.length - 4}개 주제
+              관심사 {categories.length - 1}개 + 그 외{' '}
+              {stats.categories.length - categories.length + 1}개 분류
             </p>
           )}
 

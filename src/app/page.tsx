@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/env';
 import type { User } from '@supabase/supabase-js';
 import { ReceiptDownload } from '@/components/receipt-download';
+import { formatReceiptDate } from '@/lib/receipt/presentation';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,7 +41,9 @@ export default async function Home() {
             로그인
           </Link>
         )}
-        <span className="muted small">실제 시청 기록 · 2026.09.13</span>
+        <span className="muted small">
+          실제 시청 기록 · {formatReceiptDate(sampleReceipt.receipt_date)}
+        </span>
       </header>
       <section className="hero" id="intro" aria-labelledby="hero-title">
         <div className="hero-copy">

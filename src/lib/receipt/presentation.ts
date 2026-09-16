@@ -4,8 +4,12 @@ import type { CategoryStat, ReceiptStats } from './types';
 export function displayCategories(
   stats: Pick<ReceiptStats, 'categories' | 'totals'>,
 ): CategoryStat[] {
-  if (stats.categories.length <= 5) return stats.categories;
-  const shown = stats.categories.slice(0, 4);
+  const ranked = stats.categories.filter(
+    (category) => category.slug !== 'other',
+  );
+  if (ranked.length === stats.categories.length && ranked.length <= 5)
+    return ranked;
+  const shown = ranked.slice(0, 4);
   return [
     ...shown,
     {
@@ -17,6 +21,10 @@ export function displayCategories(
       pct: 100 - shown.reduce((sum, c) => sum + c.pct, 0),
     },
   ];
+}
+
+export function formatReceiptDate(date: string): string {
+  return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1.$2.$3');
 }
 
 export function sessionMinutes(
