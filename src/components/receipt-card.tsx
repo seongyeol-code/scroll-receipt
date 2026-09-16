@@ -16,32 +16,6 @@ function receiptNo(no: number): string {
   return `#${String(no).padStart(4, '0')}`;
 }
 
-/** 두 시각 사이의 분. 최장 세션 길이 표시용. */
-
-/**
- * 누적 막대. 계약상 pct 합은 항상 100 이므로 너비를 그대로 쓴다.
- * opacity 는 0.3 에서 멈춘다 — 클램프가 없으면 5번째 항목부터 투명해져 사라진다.
- * (카테고리는 최대 13개까지 올 수 있다.)
- */
-function StackedBar({ parts }: { parts: { key: string; pct: number }[] }) {
-  const visible = parts.filter((p) => p.pct > 0);
-  if (visible.length === 0) return null;
-
-  return (
-    <div className="category-bar" aria-hidden="true">
-      {visible.map((part, index) => (
-        <span
-          key={part.key}
-          style={{
-            width: `${part.pct}%`,
-            opacity: Math.max(0.3, 1 - index * 0.15),
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export function ReceiptCard({
   stats,
   dateLabel,
@@ -164,9 +138,6 @@ export function ReceiptCard({
 
           <hr />
           <p className="eyebrow">ATTENTION BREAKDOWN · 영상 개수 기준</p>
-          <StackedBar
-            parts={categories.map((c) => ({ key: c.slug, pct: c.pct }))}
-          />
           <dl className="receipt-rows category-rows">
             {categories.map((category) => (
               <div key={category.slug}>
@@ -190,9 +161,6 @@ export function ReceiptCard({
             분석된 영상 {stats.totals.toned_videos}개 기준 · 사용자의 감정이
             아닌 콘텐츠 분류
           </p>
-          <StackedBar
-            parts={stats.emotions.map((e) => ({ key: e.tone, pct: e.pct }))}
-          />
           <dl className="receipt-rows">
             {stats.emotions.map((emotion) => (
               <div key={emotion.tone}>
