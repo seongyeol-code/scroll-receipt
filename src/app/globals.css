@@ -468,6 +468,9 @@ button:focus-visible {
 }
 
 .steps {
+  /* Tailwind preflight 가 ol/ul 의 list-style 을 지운다. 순서가 중요한
+     안내라 번호를 되살린다. */
+  list-style: decimal;
   text-align: left;
   margin: 0 0 28px;
   padding-left: 22px;
@@ -544,6 +547,7 @@ button:focus-visible {
   margin: 36px 0 10px;
 }
 .policy ul {
+  list-style: disc;
   padding-left: 20px;
   margin: 0 0 12px;
 }
