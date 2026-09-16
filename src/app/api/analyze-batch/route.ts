@@ -46,14 +46,12 @@ function parseBody(body: unknown): { videoIds: string[] | null; limit: number } 
 
 export async function POST(request: Request) {
   // ── 인증 ────────────────────────────────────────────────────
-  // LLM 호출은 돈이 나가므로 아무나 부르게 두면 안 된다.
-  // C 의 Google OAuth 가 붙기 전까지는 개발 환경에서만 우회를 허용한다.
-  // TODO: 인증이 붙으면 이 우회를 제거할 것.
+  // LLM 호출은 돈이 나간다. 로그인한 사용자만 부를 수 있다.
+  // (개발 환경 우회는 Google OAuth 가 붙으면서 제거했다.)
   const supabase = await createSupabaseServerClient();
   const { data: auth } = await supabase.auth.getUser();
-  const isDev = process.env.NODE_ENV !== 'production';
 
-  if (!auth?.user && !isDev) {
+  if (!auth?.user) {
     return NextResponse.json({ ok: false, error: '로그인이 필요합니다' }, { status: 401 });
   }
 

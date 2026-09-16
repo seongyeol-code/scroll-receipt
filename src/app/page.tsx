@@ -11,11 +11,27 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   let user: User | null = null;
+  let onboarded = false;
   if (SUPABASE_URL && SUPABASE_ANON_KEY) {
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase.auth.getUser();
     user = data.user;
+    if (user) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('onboarded_at')
+        .eq('id', user.id)
+        .maybeSingle();
+      onboarded = Boolean(profile?.onboarded_at);
+    }
   }
+
+  // 비로그인 → 로그인 후 온보딩으로. 온보딩을 마쳤으면 바로 업로드로.
+  const startHref = !user
+    ? '/login?next=/onboarding'
+    : onboarded
+      ? '/upload'
+      : '/onboarding';
   return (
     <main className="site-shell">
       <a className="skip-link" href="#intro">
@@ -61,17 +77,17 @@ export default async function Home() {
             유튜브 시청 기록을 한 장의 영수증으로 만나보세요.
           </p>
           <div className="flex flex-wrap gap-3 mt-7">
-            <a className="button primary" href="#sample-receipt">
-              영수증 보기 ↗
-            </a>
+            <Link className="button primary" href={startHref}>
+              내 영수증 만들기 →
+            </Link>
             <a className="button" href="#how-it-works">
               이용 방법 보기
             </a>
           </div>
           <p className="muted small mt-4">
-            이 영수증은 팀원의 실제 시청 기록 94편을 AI가 분석한 결과예요.
+            아래 영수증은 실제 시청 기록 94편을 AI가 분석한 결과예요.
             <br />
-            시청 시간의 양이 아니라 주의력이 향한 방향을 보여줘요.
+            Google Takeout 으로 내 기록을 받으면 5분이면 만들 수 있어요.
           </p>
         </div>
         <div className="receipt-wrap">
