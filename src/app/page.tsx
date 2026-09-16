@@ -137,8 +137,9 @@ export default async function Home() {
       <footer className="site-footer">
         SCROLL RECEIPT · 주의력의 방향을 기록합니다.
         <br />위 영수증은 2026년 9월 13일 실제 시청 기록 94편을 분석한
-        결과입니다. 이미지로 저장할 수 있어요. 시청 기록 업로드 기능은 연결
-        준비 중입니다.
+        결과입니다. 시청 기록을 올리면 내 영수증도 만들 수 있어요.
+        <br />
+        <Link href="/privacy">개인정보처리방침</Link>
       </footer>
     </main>
   );

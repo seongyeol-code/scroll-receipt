@@ -536,3 +536,30 @@ button:focus-visible {
     font-size: 26px;
   }
 }
+
+/* 개인정보처리방침 */
+.policy {
+  max-width: 640px;
+  margin: 48px auto 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.policy h1 {
+  font-size: 30px;
+  letter-spacing: -0.6px;
+  margin-bottom: 6px;
+}
+.policy h2 {
+  font-size: 17px;
+  margin: 36px 0 10px;
+}
+.policy ul {
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+.policy li {
+  margin-bottom: 10px;
+}
+.policy a {
+  color: var(--accent);
+}
