@@ -19,7 +19,7 @@ export const sampleReceipt: ReceiptStats = {
   version: 1,
   receipt_no: 1,
   receipt_date: '2026-09-13',
-  generated_at: '2026-09-14T23:59:18+09:00',
+  generated_at: '2026-09-16T13:46:04+09:00',
   totals: {
     total_videos: 94,
     analyzed_videos: 94,
@@ -70,7 +70,7 @@ export const sampleReceipt: ReceiptStats = {
     { rank: 2, channel_id: 'UCEdixbN7er9w3--3v3ResOQ', channel_name: '용쥬르이용주', count: 3 },
     { rank: 3, channel_id: 'UCHFmGZ7iidEFFdc8CWBz0sA', channel_name: '헤이즈', count: 3 },
   ],
-  channel_diversity: { unique_channels: 77, new_channels: 77, repeat_channels: 0 },
+  channel_diversity: { unique_channels: 77, new_channels: 47, repeat_channels: 30 },
   note: '한 번에 77편을 연속으로 봤어요.',
 };
 
