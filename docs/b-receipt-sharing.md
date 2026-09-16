@@ -11,4 +11,4 @@ Based on A's contract v1 and modern minimal styling.
 
 Validation: 94-video / 10-category input becomes 5 rows with 94 videos and 100%; original category names and input are preserved. Desktop/mobile exports are both 840 px wide and include expanded channel data. Empty-state navigation and export error recovery tested in Edge/Chromium. Safari and physical mobile devices still need team QA.
 
-Current landing uses A's 24-video fixture. It is not the user's real 94-video dataset. No backend sample or schema was replaced.
+Current landing uses the real 94-video dataset (A's 2026-09-13 watch history, hardcoded in `src/lib/receipt/sample.ts`). No backend sample or schema was replaced.
