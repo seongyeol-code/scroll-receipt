@@ -4,6 +4,8 @@ import { sampleReceipt } from '@/lib/receipt';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/env';
 import type { User } from '@supabase/supabase-js';
+import { ReceiptDownload } from '@/components/receipt-download';
+import { formatReceiptDate } from '@/lib/receipt/presentation';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,7 +41,9 @@ export default async function Home() {
             로그인
           </Link>
         )}
-        <span className="muted small">실제 시청 기록 · 2026.09.13</span>
+        <span className="muted small">
+          실제 시청 기록 · {formatReceiptDate(sampleReceipt.receipt_date)}
+        </span>
       </header>
       <section className="hero" id="intro" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -68,7 +72,19 @@ export default async function Home() {
             시청 시간의 양이 아니라 주의력이 향한 방향을 보여줘요.
           </p>
         </div>
-        <ReceiptCard stats={sampleReceipt} dateLabel="2026.09.13" />
+        <div className="receipt-wrap">
+          <ReceiptCard
+            stats={sampleReceipt}
+            dateLabel={sampleReceipt.receipt_date}
+          />
+          <ReceiptDownload
+            date={sampleReceipt.receipt_date}
+            receiptNo={sampleReceipt.receipt_no}
+          />
+          <Link className="empty-preview-link" href="/preview/receipt/empty">
+            기록 없는 날 미리보기
+          </Link>
+        </div>
       </section>
       <section
         id="how-it-works"
@@ -105,9 +121,9 @@ export default async function Home() {
       </section>
       <footer className="site-footer">
         SCROLL RECEIPT · 주의력의 방향을 기록합니다.
-        <br />
-        위 영수증은 2026년 9월 13일 하루치 실제 시청 기록 94편을 분석한
-        결과입니다. 로그인·업로드 기능은 연결 준비 중입니다.
+        <br />위 영수증은 2026년 9월 13일 실제 시청 기록 94편을 분석한
+        결과입니다. PNG 저장을 이용할 수 있고 로그인·업로드 기능은 연결 준비
+        중입니다.
       </footer>
     </main>
   );

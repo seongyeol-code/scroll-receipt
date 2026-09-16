@@ -1,4 +1,11 @@
 import type { ReceiptStats } from '@/lib/receipt';
+import Link from 'next/link';
+import { STATS_VERSION } from '@/lib/receipt/types';
+import {
+  displayCategories,
+  formatReceiptDate,
+  sessionMinutes,
+} from '@/lib/receipt/presentation';
 
 /** 0 시작 시각 → "22–23시". 23시는 "23–24시". */
 function hourRange(hour: number): string {
@@ -10,10 +17,6 @@ function receiptNo(no: number): string {
 }
 
 /** 두 시각 사이의 분. 최장 세션 길이 표시용. */
-function durationMinutes(startIso: string, endIso: string): number {
-  const ms = Date.parse(endIso) - Date.parse(startIso);
-  return Number.isFinite(ms) ? Math.max(1, Math.round(ms / 60000)) : 0;
-}
 
 /**
  * 누적 막대. 계약상 pct 합은 항상 100 이므로 너비를 그대로 쓴다.
@@ -46,7 +49,20 @@ export function ReceiptCard({
   stats: ReceiptStats;
   dateLabel: string;
 }) {
+  if (stats.version !== STATS_VERSION) {
+    return (
+      <article className="receipt" id="sample-receipt">
+        <h2>새로운 형식의 영수증이에요</h2>
+        <p className="muted">이 버전의 영수증은 아직 표시할 수 없어요.</p>
+      </article>
+    );
+  }
   const isEmpty = stats.totals.total_videos === 0;
+  const categories = displayCategories(stats);
+  const longest = stats.sessions.longest;
+  const minutes = longest
+    ? sessionMinutes(longest.start_ts, longest.end_ts)
+    : null;
 
   return (
     <article
@@ -58,17 +74,33 @@ export function ReceiptCard({
         <p className="eyebrow">ATTENTION STORE</p>
         <h2>오늘의 스크롤 영수증</h2>
         <p className="muted small">
-          {dateLabel} · {receiptNo(stats.receipt_no)}
+          {formatReceiptDate(dateLabel)} · {receiptNo(stats.receipt_no)}
         </p>
       </header>
 
       {isEmpty ? (
         <>
           <hr />
-          <div className="receipt-heading">
-            <p>오늘은 기록된 영상이 없어요.</p>
+          <div className="receipt-empty">
+            <div className="empty-mark" aria-hidden="true">
+              —
+            </div>
+            <p className="eyebrow accent">A FRESH PAGE</p>
+            <h3>오늘은 기록된 영상이 없어요</h3>
+            <p className="muted">
+              아직 이 날짜에 담긴 시청 기록이 없어요.
+              <br />
+              기록을 가져오면 관심사의 흐름을 정리해 드려요.
+            </p>
+            <Link
+              href="/#how-it-works"
+              className="button primary"
+              data-export-exclude
+            >
+              기록 가져오는 방법 보기
+            </Link>
             <p className="muted small">
-              시청 기록을 올리거나 URL 몇 개로 시작해보세요.
+              하루의 기준: 오전 4시부터 다음 날 오전 4시
             </p>
           </div>
           <hr />
@@ -95,19 +127,6 @@ export function ReceiptCard({
                 <dd>{hourRange(stats.sessions.peak_hour)}</dd>
               </div>
             )}
-            {stats.sessions.longest && stats.sessions.longest.count > 1 && (
-              <div>
-                <dt>한 번에 가장 많이</dt>
-                <dd>
-                  {stats.sessions.longest.count}편 ·{' '}
-                  {durationMinutes(
-                    stats.sessions.longest.start_ts,
-                    stats.sessions.longest.end_ts,
-                  )}
-                  분
-                </dd>
-              </div>
-            )}
             <div>
               <dt>쇼츠 / 일반 영상</dt>
               <dd>
@@ -115,6 +134,23 @@ export function ReceiptCard({
               </dd>
             </div>
           </dl>
+          {longest && longest.count > 1 && (
+            <div className="session-highlight">
+              <p className="eyebrow accent">한 세션에 가장 많이</p>
+              <strong>{longest.count}편</strong>
+              {minutes !== null && (
+                <p>첫 기록부터 마지막 기록까지 {minutes}분</p>
+              )}
+              <p className="muted small">
+                실제 시청 시간이 아닌 기록 사이의 간격입니다.
+              </p>
+            </div>
+          )}
+          {stats.totals.unknown_length_count > 0 && (
+            <p className="muted small">
+              길이 미상 영상 {stats.totals.unknown_length_count}개 포함
+            </p>
+          )}
 
           <hr />
           <div className="receipt-total">
@@ -129,10 +165,10 @@ export function ReceiptCard({
           <hr />
           <p className="eyebrow">ATTENTION BREAKDOWN · 영상 개수 기준</p>
           <StackedBar
-            parts={stats.categories.map((c) => ({ key: c.slug, pct: c.pct }))}
+            parts={categories.map((c) => ({ key: c.slug, pct: c.pct }))}
           />
-          <dl className="receipt-rows">
-            {stats.categories.map((category) => (
+          <dl className="receipt-rows category-rows">
+            {categories.map((category) => (
               <div key={category.slug}>
                 <dt>{category.name_ko}</dt>
                 <dd>
@@ -141,6 +177,12 @@ export function ReceiptCard({
               </div>
             ))}
           </dl>
+          {categories.some((category) => category.slug === '__remainder__') && (
+            <p className="muted small">
+              관심사 {categories.length - 1}개 + 그 외{' '}
+              {stats.categories.length - categories.length + 1}개 분류
+            </p>
+          )}
 
           <hr />
           <p className="eyebrow">영상의 감정 톤</p>
