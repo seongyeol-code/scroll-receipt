@@ -196,7 +196,12 @@ export function UploadFlow() {
         <Link className="brand" href="/">
           SCROLL RECEIPT ↗
         </Link>
-        <span className="muted small">2 / 2 · 시청 기록</span>
+        <div className="header-side">
+          <span className="muted small">2 / 2 · 시청 기록</span>
+          <Link className="button" href="/onboarding">
+            관심분야 바꾸기
+          </Link>
+        </div>
       </header>
 
       <section className="narrow-page">

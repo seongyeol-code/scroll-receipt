@@ -13,7 +13,13 @@ export default function Login() {
       const supabase = createSupabaseBrowserClient();
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin + '/auth/callback' },
+        options: {
+          redirectTo: window.location.origin + '/auth/callback',
+          // 구글에 이미 로그인된 계정이 하나면 선택 화면을 건너뛰고 그 계정으로
+          // 바로 들어간다. 계정을 여러 개 쓰는 사람이 원하는 계정을 고를 수
+          // 없게 되므로 매번 선택 화면을 띄운다.
+          queryParams: { prompt: 'select_account' },
+        },
       });
       if (error) throw error;
     } catch {

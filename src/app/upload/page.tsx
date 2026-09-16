@@ -18,5 +18,15 @@ export default async function UploadPage() {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth?.user) redirect('/login?next=/upload');
 
+  // 관심분야를 고르지 않은 채로 올리면 영수증의 관심사 일치도가 0% 로 나오고,
+  // 사용자는 그 0% 가 "안 맞았다" 인지 "안 골랐다" 인지 알 수 없다.
+  // 설명하는 대신 그 상태에 도달하지 못하게 한다.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('onboarded_at')
+    .eq('id', auth.user.id)
+    .maybeSingle();
+  if (!profile?.onboarded_at) redirect('/onboarding');
+
   return <UploadFlow />;
 }
