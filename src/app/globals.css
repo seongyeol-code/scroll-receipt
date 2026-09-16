@@ -278,7 +278,7 @@ summary:focus-visible {
   .how-it-works {
     grid-template-columns: 1fr;
   }
-  .site-header > .small {
+  .header-side > .small {
     max-width: 95px;
     text-align: right;
   }
@@ -401,4 +401,27 @@ button:focus-visible {
 }
 .receipt-heading > p:not(.eyebrow) {
   overflow-wrap: anywhere;
+}
+
+/* 헤더 오른쪽: 날짜 캡션 + 로그인/로그아웃을 한 덩어리로 묶는다.
+   .site-header 가 space-between 이라 따로 두면 버튼이 가운데로 떠버린다. */
+.header-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header-side form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .header-side {
+    gap: 10px;
+  }
+  .header-side form {
+    gap: 6px;
+  }
 }

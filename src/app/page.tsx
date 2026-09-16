@@ -25,25 +25,27 @@ export default async function Home() {
         <Link className="brand" href="/">
           SCROLL RECEIPT ↗
         </Link>
-        {user ? (
-          <form action="/auth/signout" method="post">
-            <span>
-              {typeof user.user_metadata.full_name === 'string'
-                ? user.user_metadata.full_name
-                : (user.email ?? '사용자')}{' '}
-            </span>
-            <button className="button" type="submit">
-              로그아웃
-            </button>
-          </form>
-        ) : (
-          <Link className="button" href="/login">
-            로그인
-          </Link>
-        )}
-        <span className="muted small">
-          실제 시청 기록 · {formatReceiptDate(sampleReceipt.receipt_date)}
-        </span>
+        <div className="header-side">
+          <span className="muted small">
+            실제 시청 기록 · {formatReceiptDate(sampleReceipt.receipt_date)}
+          </span>
+          {user ? (
+            <form action="/auth/signout" method="post">
+              <span>
+                {typeof user.user_metadata.full_name === 'string'
+                  ? user.user_metadata.full_name
+                  : (user.email ?? '사용자')}{' '}
+              </span>
+              <button className="button" type="submit">
+                로그아웃
+              </button>
+            </form>
+          ) : (
+            <Link className="button" href="/login">
+              로그인
+            </Link>
+          )}
+        </div>
       </header>
       <section className="hero" id="intro" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -81,9 +83,6 @@ export default async function Home() {
             date={sampleReceipt.receipt_date}
             receiptNo={sampleReceipt.receipt_no}
           />
-          <Link className="empty-preview-link" href="/preview/receipt/empty">
-            기록 없는 날 미리보기
-          </Link>
         </div>
       </section>
       <section
