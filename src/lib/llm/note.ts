@@ -12,12 +12,41 @@ import type { ReceiptStats } from '@/lib/receipt/types';
  * 통계 요약만 넘기므로 입력이 매우 짧다 (배치 분류 1회의 1/10 미만).
  */
 
-const NOTE_MAX_CHARS = 30;
+/** 프롬프트에서 모델에게 요구하는 길이. */
+const NOTE_TARGET_CHARS = 35;
+/** 실제로 허용하는 상한. 모델이 조금 넘겨도 문장을 살릴 여유를 둔다. */
+const NOTE_HARD_MAX = 45;
+
+/**
+ * 길이 초과 시 문장을 통째로 버리지 않고 자연스러운 경계에서 끊는다.
+ *
+ * 예전에는 그냥 slice(0, 30) 이라 "하루를 나눴" 처럼 단어 중간이 잘렸다.
+ * 잘린 문장은 안 나오느니만 못하다.
+ */
+function trimToSentence(text: string): string {
+  if (text.length <= NOTE_HARD_MAX) return text;
+
+  const head = text.slice(0, NOTE_HARD_MAX);
+
+  // 1) 상한 안에 문장 끝이 있으면 거기서 끊는다
+  const sentenceEnd = Math.max(
+    head.lastIndexOf('.'),
+    head.lastIndexOf('!'),
+    head.lastIndexOf('?'),
+  );
+  if (sentenceEnd >= 10) return head.slice(0, sentenceEnd + 1);
+
+  // 2) 없으면 마지막 띄어쓰기에서 끊고 말줄임을 붙인다
+  const space = head.lastIndexOf(' ');
+  if (space >= 10) return `${head.slice(0, space)}…`;
+
+  return `${head}…`;
+}
 
 const SYSTEM_PROMPT = `당신은 사용자의 하루 유튜브 시청 통계를 보고 영수증 하단에 들어갈 한 줄 문구를 씁니다.
 
 규칙:
-- 한국어 한 문장, ${NOTE_MAX_CHARS}자 이내
+- 한국어 한 문장, ${NOTE_TARGET_CHARS}자 이내
 - 마침표로 끝냅니다
 - 관찰만 합니다. 훈계·평가·조언을 하지 마십시오.
   ("그만 보세요", "시간 낭비", "줄이는 게 좋겠어요" 같은 표현 금지)
@@ -72,7 +101,7 @@ export async function generateReceiptNote(stats: ReceiptStats): Promise<string |
       .trim();
 
     if (!text) return null;
-    return text.length > NOTE_MAX_CHARS ? text.slice(0, NOTE_MAX_CHARS) : text;
+    return trimToSentence(text);
   } catch {
     // 총평은 없어도 영수증은 나와야 한다.
     return null;
