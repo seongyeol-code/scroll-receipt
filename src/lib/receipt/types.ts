@@ -64,6 +64,20 @@ export interface SessionStat {
   count: number;
 }
 
+/**
+ * 영수증 칭호. 관심사 × 감정 톤으로 정하고, 행동 축은 태그로 붙는다.
+ * 규칙과 문구는 src/lib/receipt/title.ts 에 있다.
+ */
+export interface ReceiptTitle {
+  /** 캐릭터 이미지 파일명에 쓰는 키. categories.slug 또는 'multiverse' */
+  slug: string;
+  emoji: string;
+  /** "웃음 페스티벌 단골", "분석하는 코드 연금술사" */
+  label: string;
+  /** 행동 축 태그. 0~3개. 조건을 못 채우면 빈 배열이다. */
+  tags: string[];
+}
+
 export interface ReceiptStats {
   /** 스키마 버전. 프론트는 이 값으로 분기한다. */
   version: number;
@@ -132,6 +146,15 @@ export interface ReceiptStats {
     new_channels: number;
     repeat_channels: number;
   };
+
+  /**
+   * 칭호. 영상이 없는 날은 null.
+   *
+   * 선택 필드인 이유: 이미 저장된 v1 영수증에는 이 값이 없다. STATS_VERSION 을
+   * 올리면 프론트의 버전 분기가 기존 영수증을 전부 "표시할 수 없음" 으로
+   * 떨어뜨린다. 필드를 더하는 것은 하위 호환이므로 버전은 1 을 유지한다.
+   */
+  title?: ReceiptTitle | null;
 
   /** TODAY'S NOTE. LLM 생성, 30자 이내. 생성 실패 시 null. */
   note: string | null;

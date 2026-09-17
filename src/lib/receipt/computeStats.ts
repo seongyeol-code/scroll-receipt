@@ -1,4 +1,5 @@
 import { distributePercent, ratioPercent } from './percent';
+import { buildTitle } from './title';
 import {
   EMOTION_LABEL_KO,
   EMOTION_TONES,
@@ -248,7 +249,8 @@ export function computeReceiptStats(input: ComputeStatsInput): ReceiptStats {
   let newChannels = 0;
   for (const id of channels.ids) if (!priorChannelIds.has(id)) newChannels += 1;
 
-  return {
+  // 칭호는 완성된 통계를 입력으로 받으므로 먼저 만들어 두고 마지막에 얹는다.
+  const built: ReceiptStats = {
     version: STATS_VERSION,
     receipt_no: receiptNo,
     receipt_date: receiptDate,
@@ -291,4 +293,6 @@ export function computeReceiptStats(input: ComputeStatsInput): ReceiptStats {
 
     note,
   };
+
+  return { ...built, title: buildTitle(built) };
 }

@@ -71,10 +71,9 @@ export default async function Home() {
             <br />
             취향은 남았어요.
           </h1>
+          <p className="lede">같은 유튜브, 전혀 다른 관심사.</p>
           <p className="description">
-            오늘 본 영상들에 담긴 나의 관심사.
-            <br />
-            유튜브 시청 기록을 한 장의 영수증으로 만나보세요.
+            내 시청 영수증을 뽑고, 친구와 비교해 보세요.
           </p>
           <div className="flex flex-wrap gap-3 mt-7">
             <Link className="button primary" href={startHref}>

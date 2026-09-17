@@ -71,6 +71,12 @@ export const sampleReceipt: ReceiptStats = {
     { rank: 3, channel_id: 'UCHFmGZ7iidEFFdc8CWBz0sA', channel_name: '헤이즈', count: 3 },
   ],
   channel_diversity: { unique_channels: 77, new_channels: 47, repeat_channels: 30 },
+  title: {
+    slug: 'humor',
+    emoji: '🎪',
+    label: '웃음 페스티벌 단골',
+    tags: ['쇼츠 급행열차', '토끼굴 여행자', '취향 정조준'],
+  },
   note: '한 번에 77편을 연속으로 봤어요.',
 };
 
@@ -102,5 +108,6 @@ export const emptyReceipt: ReceiptStats = {
   ],
   top_channels: [],
   channel_diversity: { unique_channels: 0, new_channels: 0, repeat_channels: 0 },
+  title: null,
   note: null,
 };

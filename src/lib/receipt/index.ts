@@ -16,11 +16,14 @@ export {
   type ChannelStat,
   type SessionStat,
   type ReceiptStats,
+  type ReceiptTitle,
 } from './types';
 
 export { sampleReceipt, emptyReceipt } from './sample';
 
 export { distributePercent, ratioPercent } from './percent';
+
+export { buildTitle, type TitleInput } from './title';
 
 export {
   computeReceiptStats,

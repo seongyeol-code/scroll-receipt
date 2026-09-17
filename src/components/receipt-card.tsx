@@ -1,4 +1,4 @@
-import type { ReceiptStats } from '@/lib/receipt';
+import type { ReceiptStats, ReceiptTitle } from '@/lib/receipt';
 import Link from 'next/link';
 import { STATS_VERSION } from '@/lib/receipt/types';
 import {
@@ -14,6 +14,41 @@ function hourRange(hour: number): string {
 
 function receiptNo(no: number): string {
   return `#${String(no).padStart(4, '0')}`;
+}
+
+/**
+ * B 가 만든 캐릭터 이미지가 준비된 slug 목록.
+ *
+ * 파일이 없는데 <img> 를 렌더하면 깨진 이미지 아이콘이 뜬다. 서버 컴포넌트라
+ * 파일 존재를 확인할 수 없으므로 여기에 명시한다. 파일을 넣을 때 같이 추가할 것.
+ *   public/characters/<slug>.png
+ */
+const AVAILABLE_CHARACTERS = new Set<string>([]);
+
+/** 감정 톤 배경색은 CSS 에서 [data-tone] 으로 처리한다. */
+function TitleBlock({ title }: { title: ReceiptTitle }) {
+  const hasImage = AVAILABLE_CHARACTERS.has(title.slug);
+
+  return (
+    <div className="receipt-title">
+      {hasImage && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="receipt-title-art"
+          src={`/characters/${title.slug}.png`}
+          alt=""
+          width={84}
+          height={84}
+        />
+      )}
+      <p className="receipt-title-label">
+        {title.emoji} {title.label}
+      </p>
+      {title.tags.length > 0 && (
+        <p className="receipt-title-tags">{title.tags.join(' · ')}</p>
+      )}
+    </div>
+  );
 }
 
 export function ReceiptCard({
@@ -85,6 +120,12 @@ export function ReceiptCard({
         </>
       ) : (
         <>
+          {stats.title && (
+            <>
+              <hr />
+              <TitleBlock title={stats.title} />
+            </>
+          )}
           <hr />
           <dl className="receipt-rows">
             <div>
