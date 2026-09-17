@@ -23,7 +23,21 @@ function receiptNo(no: number): string {
  * 파일 존재를 확인할 수 없으므로 여기에 명시한다. 파일을 넣을 때 같이 추가할 것.
  *   public/characters/<slug>.png
  */
-const AVAILABLE_CHARACTERS = new Set<string>([]);
+const AVAILABLE_CHARACTERS = new Set<string>([
+  'dev',
+  'fitness',
+  'cooking',
+  'sports',
+  'humor',
+  'gaming',
+  'music',
+  'study',
+  'beauty',
+  'economy',
+  'travel',
+  'news',
+  'multiverse',
+]);
 
 /** 감정 톤 배경색은 CSS 에서 [data-tone] 으로 처리한다. */
 function TitleBlock({ title }: { title: ReceiptTitle }) {
