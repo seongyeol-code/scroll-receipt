@@ -55,9 +55,11 @@ function TitleBlock({ title }: { title: ReceiptTitle }) {
           height={84}
         />
       )}
-      <p className="receipt-title-label">
-        {title.emoji} {title.label}
-      </p>
+      {/* 캐릭터 이미지가 이모지 역할을 대신한다. 둘을 같이 쓰면 그림 아래에
+          작은 그림이 하나 더 붙는 꼴이 된다. title.emoji 는 계약에 남겨 둔다 —
+          이미 저장된 영수증이 들고 있고, 이미지를 못 쓰는 곳(공유 문구 등)에서
+          다시 필요할 수 있다. */}
+      <p className="receipt-title-label">{title.label}</p>
       {title.tags.length > 0 && (
         <p className="receipt-title-tags">{title.tags.join(' · ')}</p>
       )}

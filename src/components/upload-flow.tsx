@@ -75,7 +75,7 @@ function extractHistory(name: string, bytes: Uint8Array): unknown {
   // 로케일에 따라 경로가 "시청 기록/시청 기록.json" 처럼 달라진다.
   const named = all.filter((f) => looksLikeWatchHistoryPath(f.path));
   const picked = pickWatchHistory(named.length > 0 ? named : all);
-  if (!picked) throw new Error('시청 기록 파일을 찾지 못했어요. YouTube 기록을 JSON 으로 받았는지 확인해주세요.');
+  if (!picked) throw new Error('시청 기록 파일을 찾지 못했어요. YouTube 기록을 JSON으로 받았는지 확인해주세요.');
   return picked.json;
 }
 
@@ -98,7 +98,7 @@ export function UploadFlow() {
     try {
       if (file.size > MAX_FILE_BYTES) {
         throw new Error(
-          '파일이 너무 커요. Takeout 에서 "YouTube 및 YouTube Music" 의 시청 기록만 선택해 다시 받아주세요.',
+          '파일이 너무 커요. Takeout에서 "YouTube 및 YouTube Music"의 시청 기록만 선택해 다시 받아주세요.',
         );
       }
 
@@ -169,7 +169,7 @@ export function UploadFlow() {
       for (let i = 0; i < pending.length; i += BATCH) {
         const slice = pending.slice(i, i + BATCH);
         setProgress(
-          `AI 가 영상을 분류하는 중… ${Math.min(i + slice.length, pending.length)} / ${pending.length}`,
+          `AI가 영상을 분류하는 중… ${Math.min(i + slice.length, pending.length)} / ${pending.length}`,
         );
         // 분류가 일부 실패해도 영수증은 나와야 한다. 실패한 배치는 건너뛴다.
         try {
@@ -211,7 +211,7 @@ export function UploadFlow() {
         {phase === 'idle' || phase === 'error' ? (
           <>
             <p className="description">
-              Google Takeout 에서 받은 zip 을 그대로 올리면 돼요.
+              Google Takeout에서 받은 zip을 그대로 올리면 돼요.
               <br />
               압축을 풀 필요 없어요.
             </p>
@@ -224,16 +224,24 @@ export function UploadFlow() {
                 접속 → <strong>선택 해제</strong>로 전체 해제
               </li>
               <li>
-                <strong>YouTube 및 YouTube Music</strong> 만 체크
+                맨 밑으로 스크롤 → <strong>YouTube 및 YouTube Music</strong>만 체크
               </li>
               <li>
-                <strong>여러 형식 포함 → 기록을 JSON 으로 변경</strong>
-                <span className="muted small"> 기본값이 HTML 이라 꼭 바꿔야 해요</span>
+                <strong>모든 YouTube 데이터 포함됨</strong> 클릭 →{' '}
+                <strong>시청 기록</strong>만 체크
               </li>
               <li>
-                <strong>모든 데이터 포함 → 시청 기록</strong> 만 체크
+                <strong>여러 형식</strong> 클릭 → 맨 밑으로 스크롤 → 기록을{' '}
+                <strong>HTML에서 JSON으로</strong> 변경
+                <span className="step-warn">
+                  기본값이 HTML이에요. 안 바꾸면 파일을 읽을 수 없어요.
+                </span>
               </li>
-              <li>내보내기 → 메일로 받은 zip 을 아래에 올리기</li>
+              <li>
+                <strong>다음 단계</strong> → <strong>내보내기</strong> 클릭 (나머지는
+                그대로 둬도 돼요)
+              </li>
+              <li>3~5분 뒤 메일이 와요. 받은 zip을 아래에 올려주세요.</li>
             </ol>
 
             <label className="button primary file-button">

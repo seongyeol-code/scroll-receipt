@@ -86,7 +86,7 @@ export default async function Home() {
           <p className="muted small mt-4">
             아래 영수증은 실제 시청 기록 94편을 AI가 분석한 결과예요.
             <br />
-            Google Takeout 으로 내 기록을 받으면 5분이면 만들 수 있어요.
+            Google Takeout으로 내 기록을 받으면 5분이면 만들 수 있어요.
           </p>
         </div>
         <div className="receipt-wrap">
@@ -109,7 +109,7 @@ export default async function Home() {
           <p className="eyebrow accent">01 / BRING</p>
           <h2>본 영상을 가져오세요</h2>
           <p>
-            구글 Takeout 으로 받은
+            구글 Takeout으로 받은
             <br />
             유튜브 시청 기록을 올려요.
           </p>
