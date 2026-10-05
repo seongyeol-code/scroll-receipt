@@ -38,9 +38,9 @@ pnpm dev
 
 |                 | 담당                                  | 툴          |
 | --------------- | ------------------------------------- | ----------- |
-| A · 성열 (Lead) | 백엔드 · LLM 파이프라인 · 데이터 처리 | Claude Code |
-| B               | 프론트엔드 · Receipt UI · 공유 이미지 | Codex       |
-| C               | Takeout 파서 · 인증 · 온보딩          | Codex       |
+|  김성열 (Lead)  | 백엔드 · LLM 파이프라인 · 데이터 처리 | Claude Code |
+|  최은광            | 프론트엔드 · Receipt UI · 공유 이미지 | Codex       |
+|  배준수            | Takeout 파서 · 인증 · 온보딩          | Codex       |
 
 상세 브리핑: Claude Project 문서 참조.
 
